@@ -1,5 +1,5 @@
 $date
-	Wed Dec 30 03:29:33 2026
+	Wed Dec 30 19:01:03 2026
 $end
 $version
 	Icarus Verilog
@@ -7,26 +7,69 @@ $end
 $timescale
 	1s
 $end
-$scope module Register_File_TB $end
+$scope module FIFO_Buffer_TB $end
 $var wire 8 ! rd_data [7:0] $end
-$var reg 1 " clk $end
-$var reg 3 # rd_addr [2:0] $end
-$var reg 1 $ rd_en $end
-$var reg 1 % rst $end
-$var reg 3 & wr_addr [2:0] $end
-$var reg 8 ' wr_data [7:0] $end
-$var reg 1 ( wr_en $end
+$var wire 1 " full_flag $end
+$var wire 1 # empty_flag $end
+$var reg 1 $ clk $end
+$var reg 1 % dv $end
+$var reg 1 & rdv $end
+$var reg 1 ' rst $end
+$var reg 8 ( wr_data [7:0] $end
 $scope module uut $end
-$var wire 1 " clk $end
-$var wire 3 ) rd_addr [2:0] $end
-$var wire 1 $ rd_en $end
-$var wire 1 % rst $end
-$var wire 3 * wr_addr [2:0] $end
-$var wire 8 + wr_data [7:0] $end
-$var wire 1 ( wr_en $end
-$var reg 8 , rd_data [7:0] $end
-$scope begin $ivl_for_loop0 $end
-$var integer 32 - i [31:0] $end
+$var wire 1 $ clk $end
+$var wire 1 % dv $end
+$var wire 1 & rdv $end
+$var wire 1 ' rst $end
+$var wire 8 ) wr_data [7:0] $end
+$var wire 1 * wr_flag $end
+$var wire 3 + wr_addr [2:0] $end
+$var wire 1 , rd_flag $end
+$var wire 8 - rd_data [7:0] $end
+$var wire 3 . rd_addr [2:0] $end
+$var wire 1 " full_flag $end
+$var wire 1 # empty_flag $end
+$scope module index_counter $end
+$var wire 1 $ clk $end
+$var wire 1 ' rst $end
+$var wire 1 * wr_flag $end
+$var wire 1 , rd_flag $end
+$var wire 1 " full_flag $end
+$var wire 1 # empty_flag $end
+$var reg 4 / index [3:0] $end
+$upscope $end
+$scope module read_ctrl $end
+$var wire 1 $ clk $end
+$var wire 1 # empty_flag $end
+$var wire 3 0 rd_addr [2:0] $end
+$var wire 1 1 rd_en $end
+$var wire 1 , rd_flag $end
+$var wire 1 & rdv $end
+$var wire 1 ' rst $end
+$var reg 1 2 error $end
+$var reg 3 3 rd_ptr [2:0] $end
+$upscope $end
+$scope module reg_file $end
+$var wire 1 $ clk $end
+$var wire 3 4 rd_addr [2:0] $end
+$var wire 1 , rd_en $end
+$var wire 1 ' rst $end
+$var wire 8 5 wr_data [7:0] $end
+$var wire 1 * wr_en $end
+$var wire 3 6 wr_addr [2:0] $end
+$var reg 8 7 rd_data [7:0] $end
+$var integer 32 8 i [31:0] $end
+$upscope $end
+$scope module write_ctrl $end
+$var wire 1 $ clk $end
+$var wire 1 % dv $end
+$var wire 1 " full_flag $end
+$var wire 1 ' rst $end
+$var wire 3 9 wr_addr [2:0] $end
+$var wire 1 : wr_en $end
+$var wire 1 * wr_flag $end
+$var reg 1 ; error $end
+$var reg 3 < wr_ptr [2:0] $end
 $upscope $end
 $upscope $end
 $upscope $end
@@ -36,95 +79,295 @@ $dumpall
 $end
 #0
 $dumpvars
+bx <
+x;
+0:
+bx 9
+bx 8
+bx 7
+bx 6
+b0 5
+bx 4
+bx 3
+x2
+01
+bx 0
+bx /
+bx .
 bx -
-bx ,
-b0 +
-b0 *
+0,
+bx +
+0*
 b0 )
-0(
-b0 '
-b0 &
-1%
+b0 (
+1'
+0&
+0%
 0$
-b0 #
-0"
+x#
+x"
 bx !
 $end
 #5
-1"
-#10
-b1000 -
-0"
-0%
-#15
-b1000 -
-1"
-#20
-0"
-1%
-#25
-1"
-#30
-0"
-b10101010 '
-b10101010 +
-1(
-#35
-1"
-#40
-0"
-b10111011 '
-b10111011 +
-b1 &
-b1 *
-#45
-1"
-#50
-0"
-b11001100 '
-b11001100 +
-b10 &
-b10 *
-#55
-1"
-#60
-0"
-0(
-#65
-1"
-#70
-0"
-b10 #
-b10 )
+0;
+02
 1$
-#75
-b11001100 !
-b11001100 ,
-1"
-#80
+#10
 0"
-b1 #
-b1 )
-#85
-b10111011 !
-b10111011 ,
-1"
-#90
-0"
-b0 #
-b0 )
-#95
-b10101010 !
-b10101010 ,
-1"
-#100
-0"
+1#
+b0 /
+b0 .
+b0 0
+b0 4
+b0 3
+b0 +
+b0 6
+b0 9
+b0 <
+b0 !
+b0 -
+b0 7
+b1000 8
 0$
+0'
+#15
+b1000 8
+1$
+#20
+0$
+1'
+#25
+1$
+#30
+1*
+1:
+0$
+b10101010 (
+b10101010 )
+b10101010 5
+1%
+#35
+0#
+b1 +
+b1 6
+b1 9
+b1 <
+b1 /
+1$
+#40
+0$
+b10111011 (
+b10111011 )
+b10111011 5
+#45
+b10 /
+b10 +
+b10 6
+b10 9
+b10 <
+1$
+#50
+0$
+b11001100 (
+b11001100 )
+b11001100 5
+#55
+b11 +
+b11 6
+b11 9
+b11 <
+b11 /
+1$
+#60
+0$
+b11011101 (
+b11011101 )
+b11011101 5
+#65
+b100 /
+b100 +
+b100 6
+b100 9
+b100 <
+1$
+#70
+0$
+b11101110 (
+b11101110 )
+b11101110 5
+#75
+b101 +
+b101 6
+b101 9
+b101 <
+b101 /
+1$
+#80
+0$
+b11111111 (
+b11111111 )
+b11111111 5
+#85
+b110 /
+b110 +
+b110 6
+b110 9
+b110 <
+1$
+#90
+0$
+b10001 (
+b10001 )
+b10001 5
+#95
+b111 +
+b111 6
+b111 9
+b111 <
+b111 /
+1$
+#100
+0$
+b100010 (
+b100010 )
+b100010 5
 #105
+0*
+0:
 1"
+b1000 /
+b0 +
+b0 6
+b0 9
+b0 <
+1$
 #110
-0"
+0$
+b110011 (
+b110011 )
+b110011 5
 #115
-1"
+1;
+1$
 #120
+0$
+0%
+#125
+0;
+1$
+#130
+1,
+11
+0$
+1&
+#135
 0"
+b1 .
+b1 0
+b1 4
+b1 3
+b111 /
+b10101010 !
+b10101010 -
+b10101010 7
+1$
+#140
+0$
+#145
+b110 /
+b10 .
+b10 0
+b10 4
+b10 3
+b10111011 !
+b10111011 -
+b10111011 7
+1$
+#150
+0$
+#155
+b11 .
+b11 0
+b11 4
+b11 3
+b101 /
+b11001100 !
+b11001100 -
+b11001100 7
+1$
+#160
+0$
+#165
+b100 /
+b100 .
+b100 0
+b100 4
+b100 3
+b11011101 !
+b11011101 -
+b11011101 7
+1$
+#170
+0$
+#175
+b101 .
+b101 0
+b101 4
+b101 3
+b11 /
+b11101110 !
+b11101110 -
+b11101110 7
+1$
+#180
+0$
+#185
+b10 /
+b110 .
+b110 0
+b110 4
+b110 3
+b11111111 !
+b11111111 -
+b11111111 7
+1$
+#190
+0$
+#195
+b111 .
+b111 0
+b111 4
+b111 3
+b1 /
+b10001 !
+b10001 -
+b10001 7
+1$
+#200
+0$
+#205
+0,
+01
+1#
+b0 /
+b0 .
+b0 0
+b0 4
+b0 3
+b100010 !
+b100010 -
+b100010 7
+1$
+#210
+0$
+#215
+12
+1$
+#220
+0$
+0&
+#225
+02
+1$
+#230
+0$
